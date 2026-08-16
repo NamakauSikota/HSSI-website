@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSSI — HealthLink Systems and Services Initiative</title>
+<meta name="description" content="HealthLink Systems and Services Initiative (HSSI) — a Zambian non-profit strengthening health systems and transforming lives through integrated service delivery, digital innovation, community engagement and evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0A2C46;
+    --navy-deep: #071D2F;
+    --ink: #10241F;
+    --forest: #1E6B45;
+    --forest-light: #3C8F63;
+    --gold: #D98A2B;
+    --gold-light: #F0AC55;
+    --ivory: #F4F1E6;
+    --ivory-dim: #E8E3D2;
+    --line: rgba(16,36,31,0.12);
+    --line-on-navy: rgba(244,241,230,0.16);
+    --max: 1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;
+    height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  a{color:var(--gold-light);text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  section{position:relative;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:15px 26px;
+    border-radius:2px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .btn-gold{background:var(--gold); color:var(--navy-deep); border-color:var(--gold);}
+  .btn-gold:hover{background:var(--gold-light); border-color:var(--gold-light);}
+  .btn-outline{background:transparent; color:var(--ivory); border-color:var(--line-on-navy);}
+  .btn-outline:hover{border-color:var(--gold); color:var(--gold);}
+  .btn-outline-dark{background:transparent; color:var(--ink); border-color:var(--line);}
+  .btn-outline-dark:hover{border-color:var(--forest); color:var(--forest);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    transition:background .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(7,29,47,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    border-bottom:1px solid var(--line-on-navy);
+  }
+  nav{display:flex; align-items:center; justify-content:space-between; max-width:var(--max); margin:0 auto; padding:0 32px;}
+  .brand{display:flex; align-items:center; gap:12px; color:var(--ivory);}
+  .brand-logo{width:205px; height:auto; display:block; background:white; padding:3px 5px;}
+  .brand-mark{width:34px; height:34px; flex-shrink:0;}
+  .brand-text{font-family:'Newsreader',serif; font-size:1.15rem; font-weight:500; letter-spacing:0.01em; color:var(--ivory);}
+  .brand-text span{color:var(--gold);}
+  .nav-links{display:flex; gap:34px; list-style:none; margin:0; padding:0;}
+  .nav-dropdown{position:relative;}
+  .nav-dropdown > a::after{content:"⌄"; display:inline-block; margin-left:6px; color:var(--gold); font-size:.9em;}
+  .nav-submenu{position:absolute; top:calc(100% + 16px); left:-18px; min-width:220px; padding:8px 0; margin:0; list-style:none; background:var(--ivory); border-top:2px solid var(--gold); box-shadow:0 15px 30px rgba(7,29,47,.22); opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity .2s ease,transform .2s ease,visibility .2s;}
+  .nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{opacity:1; visibility:visible; transform:translateY(0);}
+  .nav-links .nav-submenu a{display:block; padding:11px 18px; color:var(--navy-deep); opacity:1; font-size:.68rem;}
+  .nav-links .nav-submenu a:hover{background:var(--ivory-dim); color:var(--forest);}
+  .nav-links a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ivory);
+    opacity:0.78;
+    transition:opacity .2s ease, color .2s ease;
+  }
+  .nav-links a:hover{opacity:1; color:var(--gold);}
+  .nav-cta{display:flex; align-items:center; gap:18px;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .nav-toggle span{width:22px; height:1.5px; background:var(--ivory);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 62%, #0D3A55 100%);
+    color:var(--ivory);
+    padding:190px 0 120px;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero-network{
+    position:absolute; inset:0; z-index:0; opacity:0.55;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:2; display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:end;}
+  .hero-title{
+    font-size:clamp(2.6rem, 5.4vw, 4.6rem);
+    line-height:1.04;
+    font-weight:500;
+  }
+  .hero-title em{font-style:italic; color:var(--gold-light);}
+  .hero-sub{
+    font-size:1.05rem;
+    color:rgba(244,241,230,0.78);
+    max-width:460px;
+    margin:26px 0 40px;
+    font-weight:300;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+  .hero-gallery{position:relative; aspect-ratio:4/3; border-radius:120px 120px 3px 3px; overflow:hidden; box-shadow:-20px 24px 0 rgba(30,107,69,.72), 1px 1px 0 var(--gold);}
+  .hero-gallery img{width:100%; height:100%; object-fit:cover; object-position:center; transition:opacity .28s ease;}
+  .hero-gallery img.is-fading{opacity:0;}
+  .hero-gallery-caption{position:absolute; right:0; bottom:0; left:0; padding:50px 76px 26px 28px; background:linear-gradient(transparent,rgba(7,29,47,.94));}
+  .hero-gallery-caption .k{font-family:'IBM Plex Mono',monospace; font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light);}
+  .hero-gallery-caption p{margin:7px 0 0; color:var(--ivory); font-size:.85rem; line-height:1.45;}
+  .hero-gallery-next{position:absolute; right:18px; bottom:24px; width:42px; height:42px; border:1px solid rgba(244,241,230,.75); background:rgba(7,29,47,.62); color:var(--ivory); font-size:1.65rem; line-height:1; cursor:pointer; transition:all .2s ease;}
+  .hero-gallery-next:hover,.hero-gallery-next:focus-visible{background:var(--gold); color:var(--navy-deep); border-color:var(--gold); outline:none;}
+
+  /* ---------- STAT / STRIP ---------- */
+  .strip{
+    background:var(--forest);
+    color:var(--ivory);
+    padding:0;
+  }
+  .strip .wrap{display:grid; grid-template-columns:repeat(4,1fr);}
+  .strip-item{
+    padding:22px 30px;
+    border-right:1px solid rgba(244,241,230,0.18);
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .strip-item:last-child{border-right:none;}
+  .strip-icon{width:50px; height:50px; flex:none; border-radius:50%; background:var(--navy-deep); color:var(--gold-light); display:grid; place-items:center;}
+  .strip-icon svg{width:24px; height:24px;}
+  .strip-item .k{font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(244,241,230,0.65); margin-bottom:6px;}
+  .strip-item .v{font-family:'Newsreader',serif; font-size:1.25rem;}
+
+  /* ---------- GENERIC SECTION ---------- */
+  .section{padding:120px 0;}
+  .section-tight{padding:90px 0;}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(2rem, 3.4vw, 2.7rem); line-height:1.15;}
+  .section-head p{color:rgba(16,36,31,0.68); margin-top:18px; font-size:1.02rem; font-weight:300;}
+  .divider-nodes{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:56px 0; opacity:0.5;
+  }
+  .divider-nodes .dot{width:5px; height:5px; border-radius:50%; background:var(--forest);}
+  .divider-nodes .ln{width:60px; height:1px; background:var(--line);}
+
+  /* ---------- ABOUT ---------- */
+  .about{display:grid; grid-template-columns:0.85fr 1.15fr; gap:80px; align-items:start;}
+  .about-figure{
+    position:sticky; top:120px;
+    aspect-ratio:3/2;
+    background:var(--navy);
+    border-radius:2px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .about-figure img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+  .about-copy p{font-size:1.05rem; font-weight:300; color:rgba(16,36,31,0.82); margin:0 0 22px;}
+  .about-copy p:first-of-type{font-size:1.2rem; font-weight:400; color:var(--ink);}
+
+  /* ---------- MISSION / VISION ---------- */
+  .mv{display:grid; grid-template-columns:1fr 1fr; }
+  .mv-card{
+    padding:70px 60px;
+    position:relative;
+  }
+  .mv-card.mission{background:var(--ivory-dim);}
+  .mv-card.vision{background:var(--navy); color:var(--ivory);}
+  .mv-card h3{font-size:1.9rem; margin-bottom:22px; font-style:italic;}
+  .mv-card p{font-size:1.15rem; font-weight:300; line-height:1.55; max-width:420px;}
+  .mv-card.vision p{color:rgba(244,241,230,0.85);}
+
+  /* ---------- VALUES ---------- */
+  .values-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);}
+  .value-card{background:var(--ivory); padding:44px 38px;}
+  .value-card h4{font-family:'Newsreader',serif; font-style:italic; font-size:1.3rem; color:var(--forest); margin-bottom:12px;}
+  .value-card p{font-size:0.92rem; color:rgba(16,36,31,0.68); font-weight:300; margin:0;}
+
+  /* ---------- OUR WORK ---------- */
+  .work-list{border-top:1px solid var(--line);}
+  .work-row{
+    display:grid; grid-template-columns:60px 1fr 2fr;
+    gap:28px; align-items:center;
+    padding:30px 0;
+    border-bottom:1px solid var(--line);
+    transition:background .25s ease;
+  }
+  .work-row:hover{background:rgba(30,107,69,0.045);}
+  .work-icon{width:38px; height:38px; color:var(--forest);}
+  .work-num{font-family:'IBM Plex Mono',monospace; font-size:0.75rem; color:var(--gold);}
+  .work-title{font-family:'Newsreader',serif; font-size:1.3rem;}
+  .work-desc{font-size:0.92rem; color:rgba(16,36,31,0.65); font-weight:300; max-width:520px;}
+
+  /* ---------- APPROACH ---------- */
+  .approach-wrap{background:var(--navy-deep); color:var(--ivory); border-radius:2px; padding:80px 70px;}
+  .approach-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:0;}
+  .approach-step{padding:0 22px 0 0; border-left:1px solid var(--line-on-navy); padding-left:22px;}
+  .approach-step:first-child{border-left:none; padding-left:0;}
+  .approach-step .num{font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:0.75rem; margin-bottom:18px; display:block;}
+  .approach-step h4{font-family:'Newsreader',serif; font-style:italic; font-size:1.15rem; margin-bottom:12px;}
+  .approach-step p{font-size:0.82rem; color:rgba(244,241,230,0.6); font-weight:300; line-height:1.5;}
+
+  /* ---------- PROGRAMS ---------- */
+  .programs-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line);}
+  .program-card{background:var(--ivory); padding:46px 40px; min-height:230px; display:flex; flex-direction:column; justify-content:space-between;}
+  .program-card h4{font-family:'Newsreader',serif; font-size:1.35rem; margin-bottom:14px;}
+  .program-card p{font-size:0.88rem; color:rgba(16,36,31,0.65); font-weight:300;}
+  .program-card .tag{font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--forest);}
+
+  /* ---------- DIGITAL HEALTH (dark) ---------- */
+  .digital{background:var(--navy); color:var(--ivory);}
+  .digital .section-head p{color:rgba(244,241,230,0.65);}
+  .digital .section-head h2{color:var(--ivory);}
+  .digital-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-on-navy);}
+  .digital-card{background:var(--navy-deep); padding:34px 28px;}
+  .digital-card h4{font-family:'Newsreader',serif; font-style:italic; font-size:1.1rem; margin-bottom:10px; color:var(--gold-light);}
+  .digital-card p{font-size:0.83rem; color:rgba(244,241,230,0.62); font-weight:300;}
+
+  /* ---------- IMPACT ---------- */
+  .impact-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:28px;}
+  .impact-item{text-align:left;}
+  .impact-item .ring{width:44px; height:44px; border:1px solid var(--forest); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:16px; color:var(--forest);}
+  .impact-item h5{font-family:'Newsreader',serif; font-size:1.05rem; margin-bottom:8px;}
+  .impact-item p{font-size:0.8rem; color:rgba(16,36,31,0.6); font-weight:300;}
+
+  /* ---------- GET INVOLVED ---------- */
+  .involve-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line);}
+  .involve-card{
+    background:var(--ivory); padding:50px 32px; min-height:260px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .25s ease;
+  }
+  .involve-card:hover{background:var(--navy); color:var(--ivory);}
+  .involve-card:hover p{color:rgba(244,241,230,0.7);}
+  .involve-card:hover a{color:var(--gold-light);}
+  .involve-card h4{font-family:'Newsreader',serif; font-size:1.3rem; margin-bottom:12px;}
+  .involve-card p{font-size:0.85rem; color:rgba(16,36,31,0.62); font-weight:300; margin-bottom:24px;}
+  .involve-card a{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--forest); display:inline-flex; align-items:center; gap:8px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ivory-dim);}
+  .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:80px;}
+  .contact-info .item{margin-bottom:34px;}
+  .contact-info .k{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:8px;}
+  .contact-info .v{font-family:'Newsreader',serif; font-size:1.2rem;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:22px;}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(16,36,31,0.55);}
+  .field input, .field textarea{
+    background:transparent; border:none; border-bottom:1px solid var(--line);
+    padding:10px 2px; font-family:'Inter',sans-serif; font-size:0.95rem; color:var(--ink);
+    outline:none; resize:none; transition:border-color .2s ease;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--forest);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--navy-deep); color:rgba(244,241,230,0.7); padding:90px 0 30px;}
+  .footer-top{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:50px; padding-bottom:60px; border-bottom:1px solid var(--line-on-navy);}
+  .footer-brand .brand-text{color:var(--ivory);}
+  .footer-brand .brand-logo{width:235px;}
+  .footer-brand p{font-size:0.88rem; font-weight:300; margin:20px 0 0; max-width:320px; color:rgba(244,241,230,0.55);}
+  .footer-col h5{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:20px;}
+  .footer-col a{display:block; font-size:0.85rem; margin-bottom:12px; color:rgba(244,241,230,0.6); transition:color .2s;}
+  .footer-col a:hover{color:var(--ivory);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:28px; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:rgba(244,241,230,0.4);}
+  .footer-bottom .links{display:flex; gap:22px;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1000px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-gallery{max-width:620px; margin-top:8px;}
+    .about{grid-template-columns:1fr;}
+    .about-figure{position:static; aspect-ratio:3/2;}
+    .mv{grid-template-columns:1fr;}
+    .values-grid{grid-template-columns:repeat(2,1fr);}
+    .work-row{grid-template-columns:44px 1fr; grid-template-rows:auto auto;}
+    .work-desc{grid-column:1/-1;}
+    .approach-grid{grid-template-columns:repeat(3,1fr); row-gap:36px;}
+    .approach-step{border-left:none !important; padding-left:0 !important;}
+    .programs-grid{grid-template-columns:repeat(2,1fr);}
+    .digital-grid{grid-template-columns:repeat(2,1fr);}
+    .impact-grid{grid-template-columns:repeat(3,1fr); row-gap:30px;}
+    .involve-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr; gap:50px;}
+    .strip .wrap{grid-template-columns:repeat(2,1fr);}
+    .strip-item:nth-child(2){border-right:none;}
+    .footer-top{grid-template-columns:1fr 1fr; row-gap:40px;}
+  }
+  @media (max-width: 680px){
+    .nav-links, .nav-cta .btn-outline{display:none;}
+    .nav-submenu{position:static; display:none; margin-top:10px; transform:none; box-shadow:none; border-top:none; background:transparent; padding:0;}
+    .nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{display:block;}
+    .nav-links .nav-submenu a{color:var(--ivory); padding:7px 0;}
+    .nav-toggle{display:flex;}
+    .hero{padding:150px 0 80px;}
+    .values-grid{grid-template-columns:1fr;}
+    .approach-grid{grid-template-columns:1fr 1fr;}
+    .programs-grid{grid-template-columns:1fr;}
+    .digital-grid{grid-template-columns:1fr;}
+    .impact-grid{grid-template-columns:1fr 1fr;}
+    .involve-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;}
+    .footer-bottom{flex-direction:column; gap:14px; align-items:flex-start;}
+    .hero-gallery{border-radius:90px 90px 3px 3px;}
+    .brand-logo{width:170px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header id="siteHeader">
+  <nav>
+    <a href="#top" class="brand">
+      <img class="brand-logo" src="hssi-logo.png" alt="HSSI — Strengthening Health Systems. Transforming Lives.">
+    </a>
+    <ul class="nav-links">
+      <li class="nav-dropdown"><a href="#about">About</a><ul class="nav-submenu"><li><a href="#about">Who We Are</a></li><li><a href="#mission-vision">Our Vision, Mission &amp; Values</a></li><li><a href="board-of-directors.html">Board of Directors</a></li><li><a href="executive-committee.html">Executive Committee</a></li></ul></li>
+      <li><a href="#work">Our Work</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#involved">Get Involved</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline">Partner With Us</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <svg class="hero-network" id="heroNetwork" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Zambian Non-Profit · Est. August 2026</div>
+      <h1 class="hero-title">Strengthening<br>health systems.<br><em>Transforming</em> lives.</h1>
+      <p class="hero-sub">HealthLink Systems and Services Initiative works with government, communities and partners to build health systems that are resilient, evidence-led and worthy of the people they serve.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-gold">Explore Our Work</a>
+        <a href="#contact" class="btn btn-outline">Partner With Us</a>
+      </div>
+    </div>
+    <div class="hero-gallery" id="heroGallery" aria-live="polite">
+      <img id="heroGalleryImage" src="hssi-neonatal-donation-1.jpeg" alt="HSSI team donating baby blankets to neonatal ward staff at Levy Mwanawasa Hospital">
+      <div class="hero-gallery-caption">
+        <div class="k" id="heroGalleryLabel">Community impact</div>
+        <p id="heroGalleryCaption">Baby blankets and essential neonatal support items donated by HSSI's Founder and Chief Executive Director to the Neonatal Ward at Levy Mwanawasa Hospital.</p>
+      </div>
+      <button class="hero-gallery-next" id="heroGalleryNext" type="button" aria-label="Show next donation photo">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRIP ================= -->
+<section class="strip">
+  <div class="wrap">
+    <div class="strip-item"><div class="strip-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 17h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><div class="k">Established</div><div class="v">Aug 2026</div></div></div>
+    <div class="strip-item"><div class="strip-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></div><div><div class="k">Country</div><div class="v">Zambia</div></div></div>
+    <div class="strip-item"><div class="strip-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18h6M10 21h4M8.7 14.5C7.6 13.5 7 12 7 10.3a5 5 0 0 1 10 0c0 1.7-.6 3.2-1.7 4.2-.8.8-1.3 1.6-1.3 2.5h-4c0-.9-.5-1.7-1.3-2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="k">Focus</div><div class="v">Health Systems &amp; Innovation</div></div></div>
+    <div class="strip-item"><div class="strip-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="9" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c.5-3.5 2.6-5.5 6-5.5s5.5 2 6 5.5M14 15.3c3.3-.3 5.8 1.3 6.5 4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><div class="k">Reach</div><div class="v">Growing nationwide</div></div></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about-figure reveal"><img src="who-we-are-clinic.png" alt="Healthcare worker checking a patient's blood pressure at a maternal health clinic"></div>
+    <div class="about-copy reveal">
+      <div class="eyebrow">Who We Are</div>
+      <h2 style="font-size:clamp(1.9rem,3vw,2.5rem); margin-bottom:26px;">A new generation of health solutions for Zambia.</h2>
+      <p>HealthLink Systems and Services Initiative (HSSI) was formally registered in August 2026 as a Zambian non-profit organization committed to strengthening health systems and improving health outcomes.</p>
+      <p>From its establishment, HSSI has been founded on the belief that stronger health systems, empowered communities, evidence-based decision-making and responsible innovation are essential to achieving better and more equitable health outcomes.</p>
+      <p>HSSI brings together expertise across health systems strengthening, integrated service delivery, digital health, community engagement, research, advocacy, monitoring and evaluation, and capacity development — building strategic partnerships with government, communities, research institutions and technology organizations to develop practical, scalable, sustainable solutions.</p>
+      <a href="#work" class="btn btn-outline-dark">Learn More About HSSI</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISSION / VISION ================= -->
+<section class="mv" id="mission-vision">
+  <div class="mv-card mission reveal">
+    <div class="eyebrow">Our Mission</div>
+    <h3>To strengthen health systems and improve health outcomes through innovative, evidence-based, and community-centered solutions.</h3>
+  </div>
+  <div class="mv-card vision reveal">
+    <div class="eyebrow">Our Vision</div>
+    <h3>A Zambia where strong health systems, empowered communities, and innovative solutions enable everyone to achieve better health and wellbeing.</h3>
+  </div>
+</section>
+
+<!-- ================= VALUES ================= -->
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Values</div>
+      <h2>The principles that hold our work to account.</h2>
+    </div>
+  </div>
+  <div class="values-grid wrap" style="padding:0 32px;">
+    <div class="value-card reveal"><h4>Integrity</h4><p>We act honestly, transparently, ethically, and responsibly in everything we do.</p></div>
+    <div class="value-card reveal"><h4>Equity</h4><p>We promote fair, inclusive, and equitable access to healthcare, opportunities, and resources.</p></div>
+    <div class="value-card reveal"><h4>Innovation</h4><p>We embrace practical ideas, technology, learning, and responsible innovation to address health challenges.</p></div>
+    <div class="value-card reveal"><h4>Partnership</h4><p>We believe collaboration creates stronger, more sustainable, and more meaningful results.</p></div>
+    <div class="value-card reveal"><h4>Accountability</h4><p>We take responsibility for our commitments, actions, resources, and results.</p></div>
+    <div class="value-card reveal"><h4>Community</h4><p>We place people and communities at the centre of our work.</p></div>
+  </div>
+</section>
+
+<!-- ================= OUR WORK ================= -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Work</div>
+      <h2>Nine interconnected areas, one health system.</h2>
+      <p>We collaborate with government institutions, healthcare providers, communities, development partners, and civil society to develop sustainable, evidence-based health solutions across Zambia.</p>
+    </div>
+    <div class="work-list">
+
+      <div class="work-row reveal">
+        <div class="work-num">01</div>
+        <div class="work-title">Health Systems Strengthening</div>
+        <div class="work-desc">Governance, leadership, workforce development, financing, information systems, and supply chain — the foundations of resilient, quality care.</div>
+      </div>
+
+      <div class="work-row reveal">
+        <div class="work-num">02</div>
+        <div class="work-title">Integrated Service Delivery</div>
+        <div class="work-desc">People-centered services spanning HIV/AIDS, TB, maternal, newborn, child and adolescent health, and sexual and reproductive health.</div>
+      </div>
+
+      <div class="work-row reveal">
+        <div class="work-num">03</div>
+        <div class="work-title">Digital Health &amp; Innovation</div>
+        <div class="work-desc">Appointment management, client retention, voice messaging, digital reporting, and responsible applications of artificial intelligence.</div>
+      </div>
+
+      <div class="work-row reveal">
+        <div class="work-num">04</div>
+        <div class="work-title">Community Engagement &amp; Accountability</div>
+        <div class="work-desc">Dialogues, health literacy, social and behaviour change communication, and social accountability with communities as active partners.</div>
+      </div>
+
+      <div class="work-row reveal">
+        <div class="work-num">05</div>
+        <div class="work-title">Research, Monitoring, Evaluation &amp; Learning</div>
+        <div class="work-desc">Operational and implementation research that turns information into knowledge, and knowledge into better action.</div>
+      </div>
+
+      <div class="work-row reveal">
+        <div class="work-num">06</div>
+        <div class="work-title">Capacity Building</div>
+        <div class="work-desc">Training, mentorship, coaching and organizational strengthening for health workers, managers, and local institutions.</div>
+      </div>
+
+      <div class="work-row reveal">
+        <div class="work-num">07</div>
+        <div class="work-title">Health Advocacy &amp; Policy Engagement</div>
+        <div class="work-desc">Evidence-based advocacy that amplifies community voices and contributes to more equitable, responsive health policy.</div>
+      </div>
+
+      <div class="work-row reveal">
+        <div class="work-num">08</div>
+        <div class="work-title">Community-Led Monitoring &amp; Accountability</div>
+        <div class="work-desc">Structured feedback mechanisms that let communities document service gaps and engage constructively with providers.</div>
+      </div>
+
+      <div class="work-row reveal">
+        <div class="work-num">09</div>
+        <div class="work-title">Partnerships for Impact</div>
+        <div class="work-desc">Government, cooperating partners, academia, and the private sector, working together toward practical, scalable solutions.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPROACH ================= -->
+<section class="section-tight" id="approach">
+  <div class="wrap">
+    <div class="approach-wrap reveal">
+      <div class="eyebrow" style="margin-bottom:44px;">From Evidence to Impact</div>
+      <div class="approach-grid">
+        <div class="approach-step"><span class="num">01</span><h4>Listen</h4><p>Engage communities, health workers, institutions, and partners to understand needs and opportunities.</p></div>
+        <div class="approach-step"><span class="num">02</span><h4>Design</h4><p>Develop practical, evidence-informed interventions that respond to identified needs.</p></div>
+        <div class="approach-step"><span class="num">03</span><h4>Implement</h4><p>Work alongside communities, facilities, and government to put effective solutions into practice.</p></div>
+        <div class="approach-step"><span class="num">04</span><h4>Measure</h4><p>Monitor progress and generate evidence to understand what is working, and why.</p></div>
+        <div class="approach-step"><span class="num">05</span><h4>Learn</h4><p>Use evidence, experience, and stakeholder feedback to continuously improve.</p></div>
+        <div class="approach-step"><span class="num">06</span><h4>Scale</h4><p>Identify effective, sustainable approaches that can be strengthened and replicated.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAMS ================= -->
+<section class="section" id="programs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Programs</div>
+      <h2>Turning strategy into action.</h2>
+      <p>HSSI translates its strategic priorities into practical programs designed to address health challenges and improve outcomes. Additional programs will be added as our portfolio develops.</p>
+    </div>
+  </div>
+  <div class="programs-grid wrap" style="padding:0 32px;">
+    <div class="program-card reveal"><div><span class="tag">Digital</span><h4>Digital Health Solutions</h4><p>Using technology to improve access, communication, continuity of care, and decision-making.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">Prevention</span><h4>HIV Prevention &amp; Community Health</h4><p>Supporting prevention, community engagement, health education and access to services.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">Accountability</span><h4>Community-Led Monitoring</h4><p>Supporting communities to monitor services, identify challenges, and engage decision-makers.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">MNCH</span><h4>Maternal, Newborn &amp; Child Health</h4><p>Interventions that contribute to improved maternal, newborn, child, and family outcomes.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">Systems</span><h4>Health Systems Strengthening</h4><p>Supporting institutions, facilities, information systems, and sustainable service delivery.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">Evidence</span><h4>Research &amp; Evidence Generation</h4><p>Generating evidence to strengthen accountability and inform health policy and practice.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= DIGITAL HEALTH ================= -->
+<section class="section digital">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Digital Health &amp; Innovation</div>
+      <h2>Technology, in service of better health.</h2>
+      <p>We leverage digital technologies, data, and innovation to strengthen health systems and improve communication between healthcare providers and the people they serve.</p>
+    </div>
+  </div>
+  <div class="digital-grid wrap" style="padding:0 32px;">
+    <div class="digital-card reveal"><h4>Appointment Management</h4><p>Digital tools that improve scheduling, client navigation, and continuity of care.</p></div>
+    <div class="digital-card reveal"><h4>Client Retention &amp; Follow-Up</h4><p>Tools that improve communication, follow-up, and client retention.</p></div>
+    <div class="digital-card reveal"><h4>Voice Messaging</h4><p>Accessible, voice-based reminders, health messaging, and follow-up.</p></div>
+    <div class="digital-card reveal"><h4>Digital Reporting</h4><p>Approaches that improve reporting efficiency and data availability.</p></div>
+    <div class="digital-card reveal"><h4>Community Feedback Tools</h4><p>Solutions that let communities share feedback about their experiences.</p></div>
+    <div class="digital-card reveal"><h4>Health Information Systems</h4><p>Digital solutions that strengthen system performance and decisions.</p></div>
+    <div class="digital-card reveal"><h4>Data &amp; Analytics</h4><p>Using data to identify trends and support better decisions.</p></div>
+    <div class="digital-card reveal"><h4>Artificial Intelligence</h4><p>Exploring responsible AI applications across delivery and information management.</p></div>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section class="section-tight">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Impact</div>
+      <h2>Measuring what matters.</h2>
+      <p>As a newly established organization, HSSI is building its program portfolio, partnerships, and reach — and committed to measuring and communicating results transparently.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-item reveal"><div class="ring">◐</div><h5>Reach</h5><p>Communities, people, facilities, and districts reached.</p></div>
+      <div class="impact-item reveal"><div class="ring">◑</div><h5>Quality</h5><p>Improvements in accessibility and effectiveness of services.</p></div>
+      <div class="impact-item reveal"><div class="ring">◒</div><h5>Capacity</h5><p>Skills, leadership, and institutional capacity strengthened.</p></div>
+      <div class="impact-item reveal"><div class="ring">◓</div><h5>Innovation</h5><p>Digital tools and approaches developed or implemented.</p></div>
+      <div class="impact-item reveal"><div class="ring">○</div><h5>Evidence</h5><p>Research, data, and knowledge generated.</p></div>
+      <div class="impact-item reveal"><div class="ring">●</div><h5>Sustainability</h5><p>Interventions and partnerships that can continue and grow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GET INVOLVED ================= -->
+<section class="section" id="involved">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Get Involved</div>
+      <h2>Let's build healthier communities together.</h2>
+    </div>
+  </div>
+  <div class="involve-grid wrap" style="padding:0 32px;">
+    <div class="involve-card reveal">
+      <div><h4>Partner With Us</h4><p>Collaborate across technical assistance, research, digital health, and program implementation.</p></div>
+      <a href="#contact">Start a conversation →</a>
+    </div>
+    <div class="involve-card reveal">
+      <div><h4>Support Our Work</h4><p>One-time gifts, monthly support, or funding for a specific project or program.</p></div>
+      <a href="#contact">Donate now →</a>
+    </div>
+    <div class="involve-card reveal">
+      <div><h4>Volunteer</h4><p>Contribute your skills across research, community engagement, and digital health.</p></div>
+      <a href="#contact">Get in touch →</a>
+    </div>
+    <div class="involve-card reveal">
+      <div><h4>Careers</h4><p>We're building a team of skilled, ethical, and innovative public health professionals.</p></div>
+      <a href="#contact">View opportunities →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Contact Us</div>
+      <h2 style="font-size:2rem; margin-bottom:36px;">Let's connect.</h2>
+      <div class="item"><div class="k">General Enquiries</div><div class="v">info@hssi.org.zm</div></div>
+      <div class="item"><div class="k">Partnerships</div><div class="v">partnerships@hssi.org.zm</div></div>
+      <div class="item"><div class="k">Location</div><div class="v">Zambia</div></div>
+      <div class="item"><div class="k">Newsletter</div><div class="v" style="font-size:0.95rem; font-family:'Inter',sans-serif; font-weight:300; color:rgba(16,36,31,0.65);">Receive HSSI news, research, and updates.</div>
+        <form style="display:flex; margin-top:12px; border-bottom:1px solid var(--line); max-width:340px;" onsubmit="return false;">
+          <input type="email" placeholder="Email address" style="flex:1; background:none; border:none; padding:10px 0; font-family:'Inter',sans-serif; outline:none;">
+          <button class="btn" style="background:none; border:none; color:var(--forest); font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; cursor:pointer; padding:0;">Subscribe →</button>
+        </form>
+      </div>
+    </div>
+    <form class="reveal" onsubmit="return false;">
+      <div class="form-row">
+        <div class="field"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="field"><label>Organization</label><input type="text" placeholder="Organization"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Phone Number</label><input type="tel" placeholder="+260"></div>
+      </div>
+      <div class="form-row">
+        <div class="field full"><label>Subject</label><input type="text" placeholder="How can we help?"></div>
+      </div>
+      <div class="form-row">
+        <div class="field full"><label>Message</label><textarea rows="5" placeholder="Tell us more..."></textarea></div>
+      </div>
+      <button class="btn btn-outline-dark" type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <img class="brand-logo" src="hssi-logo.png" alt="HSSI — Strengthening Health Systems. Transforming Lives.">
+        </a>
+        <p>HealthLink Systems and Services Initiative (HSSI) is a Zambian non-profit organization strengthening health systems and improving outcomes through integrated service delivery, digital innovation, community engagement, research, and capacity strengthening.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#about">About Us</a>
+        <a href="#work">Our Work</a>
+        <a href="#programs">Programs</a>
+        <a href="#approach">Approach</a>
+      </div>
+      <div class="footer-col">
+        <h5>Get Involved</h5>
+        <a href="#involved">Donate</a>
+        <a href="#involved">Partner With Us</a>
+        <a href="#involved">Volunteer</a>
+        <a href="#contact">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <a href="#">Facebook</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">X</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HealthLink Systems and Services Initiative. All Rights Reserved.</span>
+      <div class="links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Safeguarding</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile nav toggle (simple show/hide of links inline)
+  const toggle = document.getElementById('navToggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex; flex-direction:column; position:fixed; top:64px; right:24px; background:#0A2C46; padding:24px 30px; border-radius:2px; gap:18px; z-index:200;';
+  });
+
+  // Hero donation gallery — the arrow advances through the supplied event photos.
+  (function(){
+    const image = document.getElementById('heroGalleryImage');
+    const label = document.getElementById('heroGalleryLabel');
+    const caption = document.getElementById('heroGalleryCaption');
+    const next = document.getElementById('heroGalleryNext');
+    const photos = [
+      {
+        src: 'hssi-neonatal-donation-1.jpeg',
+        alt: 'HSSI team donating baby blankets to neonatal ward staff at Levy Mwanawasa Hospital',
+        label: 'Community impact · 01',
+        caption: "Baby blankets and essential neonatal support items donated by HSSI's Founder and Chief Executive Director to the Neonatal Ward at Levy Mwanawasa Hospital."
+      },
+      {
+        src: 'hssi-neonatal-donation-2.jpeg',
+        alt: 'HSSI team and neonatal ward staff with donated baby blankets at Levy Mwanawasa Hospital',
+        label: 'Supporting newborn care · 02',
+        caption: 'HSSI and Neonatal Ward staff come together in support of newborn care and the wellbeing of vulnerable babies.'
+      }
+    ];
+    let current = 0;
+    const showSlide = (index) => {
+      current = index;
+      image.classList.add('is-fading');
+      window.setTimeout(() => {
+        image.src = photos[current].src;
+        image.alt = photos[current].alt;
+        label.textContent = photos[current].label;
+        caption.textContent = photos[current].caption;
+        image.classList.remove('is-fading');
+      }, 180);
+    };
+    next.addEventListener('click', () => showSlide((current + 1) % photos.length));
+  })();
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Generative network background for hero — nodes echoing the HSSI mark
+  (function(){
+    const svg = document.getElementById('heroNetwork');
+    const W = 1200, H = 800;
+    const nodes = [];
+    const cols = 9, rows = 6;
+    for(let i=0;i<cols;i++){
+      for(let j=0;j<rows;j++){
+        if(Math.random() > 0.55) continue;
+        nodes.push({
+          x: (i/(cols-1))*W + (Math.random()-0.5)*70,
+          y: (j/(rows-1))*H + (Math.random()-0.5)*70
+        });
+      }
+    }
+    let lines = '';
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const dx = nodes[i].x-nodes[j].x, dy = nodes[i].y-nodes[j].y;
+        const dist = Math.sqrt(dx*dx+dy*dy);
+        if(dist < 190 && Math.random() > 0.55){
+          lines += `<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${nodes[j].x}" y2="${nodes[j].y}" stroke="#3C8F63" stroke-width="0.6" opacity="0.28"/>`;
+        }
+      }
+    }
+    let dots = nodes.map(n => `<circle cx="${n.x}" cy="${n.y}" r="${1.6+Math.random()*1.8}" fill="${Math.random()>0.82?'#D98A2B':'#F4F1E6'}" opacity="${0.35+Math.random()*0.4}"><animate attributeName="opacity" values="${0.25+Math.random()*0.3};${0.6+Math.random()*0.3};${0.25+Math.random()*0.3}" dur="${4+Math.random()*4}s" repeatCount="indefinite"/></circle>`).join('');
+    svg.innerHTML = lines + dots;
+  })();
+</script>
+
+</body>
+</html>
