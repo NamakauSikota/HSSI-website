@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HSSI — HealthLink Systems and Services Initiative</title>
-<meta name="description" content="HealthLink Systems and Services Initiative (HSSI) — a Zambian non-profit strengthening health systems and transforming lives through integrated service delivery, digital innovation, community engagement and evidence.">
+<meta name="description" content="HealthLink Systems and Services Initiative (HSSI) advances health, education, digital transformation, environmental sustainability and institutional capacity through evidence, innovation and strategic partnerships.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -103,7 +103,7 @@
   .brand-mark{width:34px; height:34px; flex-shrink:0;}
   .brand-text{font-family:'Newsreader',serif; font-size:1.15rem; font-weight:500; letter-spacing:0.01em; color:var(--ivory);}
   .brand-text span{color:var(--gold);}
-  .nav-links{display:flex; gap:34px; list-style:none; margin:0; padding:0;}
+  .nav-links{display:flex; gap:20px; list-style:none; margin:0; padding:0;}
   .nav-dropdown{position:relative;}
   .nav-dropdown > a::after{content:"⌄"; display:inline-block; margin-left:6px; color:var(--gold); font-size:.9em;}
   .nav-submenu{position:absolute; top:calc(100% + 16px); left:-18px; min-width:220px; padding:8px 0; margin:0; list-style:none; background:var(--ivory); border-top:2px solid var(--gold); box-shadow:0 15px 30px rgba(7,29,47,.22); opacity:0; visibility:hidden; transform:translateY(-8px); transition:opacity .2s ease,transform .2s ease,visibility .2s;}
@@ -262,6 +262,7 @@
   .digital .section-head h2{color:var(--ivory);}
   .digital-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-on-navy);}
   .digital-card{background:var(--navy-deep); padding:34px 28px;}
+  a.digital-card{display:block;}
   .digital-card h4{font-family:'Newsreader',serif; font-style:italic; font-size:1.1rem; margin-bottom:10px; color:var(--gold-light);}
   .digital-card p{font-size:0.83rem; color:rgba(244,241,230,0.62); font-weight:300;}
 
@@ -377,9 +378,10 @@
     </a>
     <ul class="nav-links">
       <li class="nav-dropdown"><a href="#about">About</a><ul class="nav-submenu"><li><a href="#about">Who We Are</a></li><li><a href="#mission-vision">Our Vision, Mission &amp; Values</a></li><li><a href="board-of-directors.html">Board of Directors</a></li><li><a href="executive-committee.html">Executive Committee</a></li></ul></li>
-      <li><a href="#work">Our Work</a></li>
-      <li><a href="#approach">Approach</a></li>
-      <li><a href="#programs">Programs</a></li>
+      <li><a href="our-work.html">Our Work</a></li>
+      <li><a href="digital-innovations.html">Digital Innovations</a></li>
+      <li><a href="capacity-development.html">Capacity Development</a></li>
+      <li><a href="events.html">Events</a></li>
       <li><a href="#involved">Get Involved</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -396,8 +398,8 @@
   <div class="wrap hero-inner">
     <div>
       <div class="eyebrow">Zambian Non-Profit · Est. August 2026</div>
-      <h1 class="hero-title">Strengthening<br>health systems.<br><em>Transforming</em> lives.</h1>
-      <p class="hero-sub">HealthLink Systems and Services Initiative works with government, communities and partners to build health systems that are resilient, evidence-led and worthy of the people they serve.</p>
+      <h1 class="hero-title">Strengthening systems.<br>Empowering people.<br><em>Transforming</em> communities.</h1>
+      <p class="hero-sub">Advancing health, education, digital transformation, environmental sustainability and institutional capacity through evidence, innovation and strategic partnerships.</p>
       <div class="hero-actions">
         <a href="#work" class="btn btn-gold">Explore Our Work</a>
         <a href="#contact" class="btn btn-outline">Partner With Us</a>
@@ -430,11 +432,10 @@
     <div class="about-figure reveal"><img src="who-we-are-clinic.png" alt="Healthcare worker checking a patient's blood pressure at a maternal health clinic"></div>
     <div class="about-copy reveal">
       <div class="eyebrow">Who We Are</div>
-      <h2 style="font-size:clamp(1.9rem,3vw,2.5rem); margin-bottom:26px;">A new generation of health solutions for Zambia.</h2>
-      <p>HealthLink Systems and Services Initiative (HSSI) was formally registered in August 2026 as a Zambian non-profit organization committed to strengthening health systems and improving health outcomes.</p>
-      <p>From its establishment, HSSI has been founded on the belief that stronger health systems, empowered communities, evidence-based decision-making and responsible innovation are essential to achieving better and more equitable health outcomes.</p>
-      <p>HSSI brings together expertise across health systems strengthening, integrated service delivery, digital health, community engagement, research, advocacy, monitoring and evaluation, and capacity development — building strategic partnerships with government, communities, research institutions and technology organizations to develop practical, scalable, sustainable solutions.</p>
-      <a href="#work" class="btn btn-outline-dark">Learn More About HSSI</a>
+      <h2 style="font-size:clamp(1.9rem,3vw,2.5rem); margin-bottom:26px;">A multidisciplinary partner for stronger systems and sustainable development.</h2>
+      <p>HealthLink Systems and Services Initiative (HSSI) is a Zambian nonprofit organisation advancing health systems strengthening, digital transformation, research, education, institutional capacity development, community empowerment and sustainable development.</p>
+      <p>We bring together multidisciplinary expertise and seek collaboration with government, academia, development partners, civil society, communities and technology organisations.</p>
+      <a href="our-work.html" class="btn btn-outline-dark">Explore our thematic areas</a>
     </div>
   </div>
 </section>
@@ -474,45 +475,45 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">Our Work</div>
-      <h2>Nine interconnected areas, one health system.</h2>
-      <p>We collaborate with government institutions, healthcare providers, communities, development partners, and civil society to develop sustainable, evidence-based health solutions across Zambia.</p>
+      <h2>Connected expertise for healthier, stronger and more sustainable communities.</h2>
+      <p>We work with government institutions, communities, development partners, civil society and technology organisations to develop practical, evidence-led solutions.</p>
     </div>
     <div class="work-list">
 
       <div class="work-row reveal">
         <div class="work-num">01</div>
-        <div class="work-title">Health Systems Strengthening</div>
-        <div class="work-desc">Governance, leadership, workforce development, financing, information systems, and supply chain — the foundations of resilient, quality care.</div>
+        <div class="work-title">Health Systems Strengthening &amp; Integrated Public Health</div>
+        <div class="work-desc">Integrated public health service delivery across MNCH, nutrition, immunisation, family planning, HIV, TB, malaria and global health security.</div>
       </div>
 
       <div class="work-row reveal">
         <div class="work-num">02</div>
-        <div class="work-title">Integrated Service Delivery</div>
-        <div class="work-desc">People-centered services spanning HIV/AIDS, TB, maternal, newborn, child and adolescent health, and sexual and reproductive health.</div>
+        <div class="work-title">Digital Transformation, Innovation &amp; Education</div>
+        <div class="work-desc">Responsible digital innovation, education and workforce capacity development that strengthen service delivery and organisational performance.</div>
       </div>
 
       <div class="work-row reveal">
         <div class="work-num">03</div>
-        <div class="work-title">Digital Health &amp; Innovation</div>
-        <div class="work-desc">Appointment management, client retention, voice messaging, digital reporting, and responsible applications of artificial intelligence.</div>
+        <div class="work-title">Climate, Environment &amp; One Health</div>
+        <div class="work-desc">Connecting human wellbeing, environmental health, climate resilience and sustainable natural resource management.</div>
       </div>
 
       <div class="work-row reveal">
         <div class="work-num">04</div>
-        <div class="work-title">Community Engagement &amp; Accountability</div>
-        <div class="work-desc">Dialogues, health literacy, social and behaviour change communication, and social accountability with communities as active partners.</div>
+        <div class="work-title">Research, Implementation Science &amp; Learning</div>
+        <div class="work-desc">Strategic information, monitoring, evaluation and learning that turn evidence into practical action.</div>
       </div>
 
       <div class="work-row reveal">
         <div class="work-num">05</div>
-        <div class="work-title">Research, Monitoring, Evaluation &amp; Learning</div>
-        <div class="work-desc">Operational and implementation research that turns information into knowledge, and knowledge into better action.</div>
+        <div class="work-title">Community Engagement &amp; Social Behaviour Change</div>
+        <div class="work-desc">Community engagement, advocacy, governance, public policy and community-led monitoring for accountability.</div>
       </div>
 
       <div class="work-row reveal">
         <div class="work-num">06</div>
-        <div class="work-title">Capacity Building</div>
-        <div class="work-desc">Training, mentorship, coaching and organizational strengthening for health workers, managers, and local institutions.</div>
+        <div class="work-title">Institutional Capacity Development</div>
+        <div class="work-desc">Practical learning, mentorship, systems strengthening and implementation planning for people and institutions.</div>
       </div>
 
       <div class="work-row reveal">
@@ -559,17 +560,17 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">Programs</div>
-      <h2>Turning strategy into action.</h2>
-      <p>HSSI translates its strategic priorities into practical programs designed to address health challenges and improve outcomes. Additional programs will be added as our portfolio develops.</p>
+      <h2>Turning strategy into practical learning and implementation.</h2>
+      <p>Our programmes bring together responsible technology, evidence, partnerships and capacity development. Programme descriptions distinguish active work from emerging and planned initiatives.</p>
     </div>
   </div>
   <div class="programs-grid wrap" style="padding:0 32px;">
-    <div class="program-card reveal"><div><span class="tag">Digital</span><h4>Digital Health Solutions</h4><p>Using technology to improve access, communication, continuity of care, and decision-making.</p></div></div>
-    <div class="program-card reveal"><div><span class="tag">Prevention</span><h4>HIV Prevention &amp; Community Health</h4><p>Supporting prevention, community engagement, health education and access to services.</p></div></div>
-    <div class="program-card reveal"><div><span class="tag">Accountability</span><h4>Community-Led Monitoring</h4><p>Supporting communities to monitor services, identify challenges, and engage decision-makers.</p></div></div>
-    <div class="program-card reveal"><div><span class="tag">MNCH</span><h4>Maternal, Newborn &amp; Child Health</h4><p>Interventions that contribute to improved maternal, newborn, child, and family outcomes.</p></div></div>
-    <div class="program-card reveal"><div><span class="tag">Systems</span><h4>Health Systems Strengthening</h4><p>Supporting institutions, facilities, information systems, and sustainable service delivery.</p></div></div>
-    <div class="program-card reveal"><div><span class="tag">Evidence</span><h4>Research &amp; Evidence Generation</h4><p>Generating evidence to strengthen accountability and inform health policy and practice.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">2027–2030</span><h4>HSSI Digital Futures Initiative</h4><p>Flagship digital transformation and capacity development programme for responsible AI, data science and institutional strengthening.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">Emerging</span><h4>Climate, Environment &amp; One Health</h4><p>Healthy communities, healthy ecosystems and sustainable futures through climate resilience and environmental health.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">Technical</span><h4>Technical Assistance &amp; Consultancy</h4><p>Programme design, research, M&amp;E, digital transformation, GIS, analytics and quality improvement.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">Learning</span><h4>Capacity Development</h4><p>Professional training, curriculum development, mentorship and practical implementation planning.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">Research</span><h4>Implementation Science</h4><p>Research, strategic information and learning that strengthen programme decisions and accountability.</p></div></div>
+    <div class="program-card reveal"><div><span class="tag">Communities</span><h4>Community Empowerment</h4><p>Community mobilisation, social behaviour change, advocacy and accessible communication.</p></div></div>
   </div>
 </section>
 
@@ -578,19 +579,15 @@
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">Digital Health &amp; Innovation</div>
-      <h2>Technology, in service of better health.</h2>
-      <p>We leverage digital technologies, data, and innovation to strengthen health systems and improve communication between healthcare providers and the people they serve.</p>
+      <h2>Three connected platforms. One stronger ecosystem.</h2>
+      <p>Our digital innovations are designed to support learning, service delivery and accessible communication. Platform capabilities are presented as planned or in development unless confirmed otherwise.</p>
     </div>
   </div>
   <div class="digital-grid wrap" style="padding:0 32px;">
-    <div class="digital-card reveal"><h4>Appointment Management</h4><p>Digital tools that improve scheduling, client navigation, and continuity of care.</p></div>
-    <div class="digital-card reveal"><h4>Client Retention &amp; Follow-Up</h4><p>Tools that improve communication, follow-up, and client retention.</p></div>
-    <div class="digital-card reveal"><h4>Voice Messaging</h4><p>Accessible, voice-based reminders, health messaging, and follow-up.</p></div>
-    <div class="digital-card reveal"><h4>Digital Reporting</h4><p>Approaches that improve reporting efficiency and data availability.</p></div>
-    <div class="digital-card reveal"><h4>Community Feedback Tools</h4><p>Solutions that let communities share feedback about their experiences.</p></div>
-    <div class="digital-card reveal"><h4>Health Information Systems</h4><p>Digital solutions that strengthen system performance and decisions.</p></div>
-    <div class="digital-card reveal"><h4>Data &amp; Analytics</h4><p>Using data to identify trends and support better decisions.</p></div>
-    <div class="digital-card reveal"><h4>Artificial Intelligence</h4><p>Exploring responsible AI applications across delivery and information management.</p></div>
+    <a class="digital-card reveal" href="bulongo-ai.html"><h4>Bulongo AI</h4><p>Building competence through responsible AI, practical learning and competency development.</p></a>
+    <a class="digital-card reveal" href="tiyezani.html"><h4>Tiyezani</h4><p>Get informed with facility-centred appointment management, service tracking and decision support.</p></a>
+    <a class="digital-card reveal" href="sikilani.html"><h4>Sikilani</h4><p>Reaching out to all through SMS, voice and local-language communication.</p></a>
+    <a class="digital-card reveal" href="digital-innovations.html"><h4>Connected Ecosystem</h4><p>Learning, service delivery and community access supported by research, monitoring and evaluation.</p></a>
   </div>
 </section>
 
@@ -690,9 +687,10 @@
       <div class="footer-col">
         <h5>Explore</h5>
         <a href="#about">About Us</a>
-        <a href="#work">Our Work</a>
-        <a href="#programs">Programs</a>
-        <a href="#approach">Approach</a>
+        <a href="our-work.html">Our Work</a>
+        <a href="digital-innovations.html">Digital Innovations</a>
+        <a href="capacity-development.html">Capacity Development</a>
+        <a href="technical-assistance.html">Technical Assistance</a>
       </div>
       <div class="footer-col">
         <h5>Get Involved</h5>
@@ -703,10 +701,10 @@
       </div>
       <div class="footer-col">
         <h5>Connect</h5>
-        <a href="#">Facebook</a>
-        <a href="#">LinkedIn</a>
-        <a href="#">X</a>
-        <a href="#">Instagram</a>
+        <a href="events.html">Events</a>
+        <a href="news.html">News and Updates</a>
+        <a href="resources.html">Research and Resources</a>
+        <a href="#contact">Contact Us</a>
       </div>
     </div>
     <div class="footer-bottom">
